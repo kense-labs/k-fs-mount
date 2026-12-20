@@ -1,0 +1,8 @@
+{
+  "scope": "最长路径段前缀挂载点查询表，严格按目录段边界匹配挂载根（防止 /var 误匹配 /var2），支持只读标志查询。",
+  "domain": "注册 /、/var 与 /var/log 后查询 /var2、/var/log/a 与非绝对路径，校验最长段边界匹配与相对路径拒绝。",
+  "mutant": [
+    "if core::is_mount_prefix(mp, path)",
+    "if starts_with(path, mp)"
+  ]
+}
