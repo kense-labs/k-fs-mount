@@ -1,6 +1,6 @@
 # k-fs-mount
 
-K0118 · 挂载信息查询 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0118 · 挂载信息查询 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 最长路径段前缀挂载点查询表，严格按目录段边界匹配挂载根（防止 /var 误匹配 /var2），支持只读标志查询。
 
@@ -11,7 +11,7 @@ K0118 · 挂载信息查询 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import fs_mount;`：
 
 ```sh
-k add kense-labs/k-fs-mount --version "^0.1.0"
+k add kense-labs/k-fs-mount --version "^0.1.1"
 k lock
 k audit
 ```
