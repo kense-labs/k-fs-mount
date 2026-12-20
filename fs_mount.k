@@ -1,6 +1,6 @@
 namespace fs_mount;
 import std;
-import .internal.core;
+import .internal.fs_mount_core;
 
 struct MountTable {
     count:     i64      = 0,
@@ -42,7 +42,7 @@ fn mounts_for(tbl: MountTable&, path: const u8[:], mount_idx: i64&, is_ro: bool&
         let off = tbl.m_off[i];
         let len = tbl.m_len[i];
         let mp = tbl.pool[off..off + len];
-        if core::is_mount_prefix(mp, path) {
+        if fs_mount_core::is_mount_prefix(mp, path) {
             if len > best_len {
                 best_len = len;
                 best_idx = i;

@@ -1,4 +1,4 @@
-namespace core;
+namespace fs_mount_core;
 import std;
 
 fn is_mount_prefix(mount: const u8[:], path: const u8[:]) -> bool {
