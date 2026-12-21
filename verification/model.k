@@ -43,4 +43,6 @@ fn main() {
         law(k, want_match, rc == 0, ok);
         k += 1;
     }
+    let ok_ex = fs_mount::mount_count(tbl) == 2 && fs_mount::is_mounted(tbl, "/var") && fs_mount::is_read_only(tbl, "/var/x") && !fs_mount::is_read_only(tbl, "/var/log/a");
+    law(k, true, ok_ex, ok_ex);
 }

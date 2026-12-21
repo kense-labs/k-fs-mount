@@ -17,6 +17,15 @@ inline fn mount_diagnostic(rc: i64) -> const u8[:] {
     return "no matching mount point";
 }
 
+inline fn reset_mounts(tbl: MountTable&) {
+    tbl.count = 0;
+    tbl.pool_len = 0;
+}
+
+inline fn mount_count(tbl: MountTable&) -> i64 {
+    return tbl.count;
+}
+
 inline fn add_mount(tbl: MountTable&, mount_path: const u8[:], ro: bool) -> i64 {
     if mount_path.len == 0 || mount_path[0] != 47 || tbl.count >= 16 || tbl.pool_len + mount_path.len > 512 {
         return 1;
@@ -30,6 +39,18 @@ inline fn add_mount(tbl: MountTable&, mount_path: const u8[:], ro: bool) -> i64 
     return 0;
 }
 
+inline fn is_mounted(tbl: MountTable&, mount_path: const u8[:]) -> bool {
+    if mount_path.len == 0 || mount_path[0] != 47 { return false; }
+    for i in tbl.count {
+        let len = tbl.m_len[(i) & 15];
+        if len == mount_path.len {
+            let off = tbl.m_off[(i) & 15];
+            if tbl.pool[off..(off + len)] == mount_path { return true; }
+        }
+    }
+    return false;
+}
+
 inline fn mounts_for(tbl: MountTable&, path: const u8[:], mount_idx: i64&, is_ro: bool&) -> i64 {
     mount_idx = -1;
     is_ro = false;
@@ -39,18 +60,23 @@ inline fn mounts_for(tbl: MountTable&, path: const u8[:], mount_idx: i64&, is_ro
     var best_idx: i64 = -1;
     var best_len: i64 = -1;
     for i in tbl.count {
-        let off = tbl.m_off[(i) & 15];
         let len = tbl.m_len[(i) & 15];
-        let mp = fs_mount_core::_k_sub(tbl.pool[..], off, off + len);
+        if len <= best_len { continue; }
+        let off = tbl.m_off[(i) & 15];
+        let mp = tbl.pool[off..(off + len)];
         if fs_mount_core::is_mount_prefix(mp, path) {
-            if len > best_len {
-                best_len = len;
-                best_idx = i;
-            }
+            best_len = len;
+            best_idx = i;
         }
     }
     if best_idx < 0 { return 2; }
     mount_idx = best_idx;
     is_ro = tbl.read_only[(best_idx) & 15];
     return 0;
+}
+
+inline fn is_read_only(tbl: MountTable&, path: const u8[:]) -> bool {
+    var idx: i64 = -1;
+    var ro = false;
+    return mounts_for(tbl, path, idx, ro) == 0 && ro;
 }
