@@ -4,5 +4,12 @@
   "mutant": [
     "if fs_mount_core::is_mount_prefix(mp, path)",
     "if starts_with(path, mp)"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 17,
+    "prefix": 16,
+    "previousFull": 16,
+    "previousSource": "5b6be7d98f556522d8a0812f5230825242d97b2f",
+    "preservedRowsSha256": "705814ae73773fc21332590c7faed07a1f2bac4a4be676e2ece55b0069adc9cd"
+  }
 }
