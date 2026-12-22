@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `5b6be7d98f556522d8a0812f5230825242d97b2f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `fae2d95cee6b53c6e6b03c454caaf6e35ce55e7f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为最长路径段前缀挂载点查询表，严格按目录段边界匹配挂载根（防止 /var 误匹配 /var2），支持只读标志查询。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 8 个，为假的有 8 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 9 个，为假的有 8 个。
 - 输入边界为注册 /、/var 与 /var/log 后查询 /var2、/var/log/a 与非绝对路径，校验最长段边界匹配与相对路径拒绝。
-- 契约文件 SHA-256 为 `d66ec503aa635e890d4114b30e892b2dfc16febee64077f650e0ed52b80daa3a`。
+- 契约文件 SHA-256 为 `75d33c2dcb1f07cc9985968eb6cb536abb122d4201402d24b664a08c2011c00b`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
